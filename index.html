@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRESFOR-XD API — ANICADE TECH</title>
+<meta name="description" content="TRESFOR-XD API: YouTube, TikTok, Instagram, Facebook, Spotify downloaders, AI chat, lyrics, anime and logo maker. By ANICADE TECH.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0B1C2D;color:#F5F7FA;font-family:Rajdhani,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+a{color:#00BFFF;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+.badge{display:inline-block;border:1px solid #C6A85C;color:#C6A85C;border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:2px}
+h1{font-size:clamp(34px,8vw,58px);margin:14px 0 4px;letter-spacing:1px}h1 span{color:#00BFFF}
+.sub{color:#94A3B8;font-size:18px;margin:0 0 22px}
+.note{background:rgba(0,191,255,.08);border:1px solid rgba(0,191,255,.35);border-radius:14px;padding:16px 18px;margin:20px 0}
+.note b{color:#C6A85C}
+h2{color:#C6A85C;letter-spacing:1px;margin:34px 0 12px;font-size:24px}
+.card{background:rgba(15,30,48,.88);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px 16px;margin:10px 0;overflow-wrap:anywhere}
+.method{color:#00BFFF;font-weight:700}.path{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+.desc{color:#94A3B8;margin-top:4px}.ex{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#C6A85C;word-break:break-all}
+.btn{display:inline-block;background:#00BFFF;color:#0B1C2D;font-weight:700;border-radius:10px;padding:12px 22px;margin:8px 10px 8px 0}
+.btn.ghost{background:transparent;color:#00BFFF;border:1px solid #00BFFF}
+code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;font-size:14px}
+footer{margin-top:44px;color:#94A3B8;border-top:1px solid rgba(255,255,255,.07);padding-top:18px}
+</style></head><body><div class="wrap">
+<span class="badge">ANICADE TECH</span>
+<h1>TRESFOR-XD <span>API</span></h1>
+<p class="sub">Downloader + AI API behind the TRESFOR-XD WhatsApp bot — open to other bots &amp; apps with an API key. By Tresfor Wrld.</p>
+<a class="btn" href="https://github.com/TresforWrld/TRESFOR-XD-API">GitHub Repo</a>
+<a class="btn ghost" href="https://anicadetech.web.app/bots">Get the Bot</a>
+
+<div class="note"><b>Heads up:</b> this page is the documentation. The API server itself deploys separately (Render / Vercel — coming soon). The example paths below like <code>/api/youtube</code> will work on the deployed API domain once it's live.</div>
+
+<h2>Endpoints</h2>
+<div class="card"><span class="method">GET</span> <span class="path">/api/status</span><div class="desc">Health, version, key mode</div><div class="ex">/api/status</div></div>
+<div class="card"><span class="method">GET</span> <span class="path">/api/list</span><div class="desc">Endpoint catalog JSON</div><div class="ex">/api/list</div></div>
+<div class="card"><span class="method">GET</span> <span class="path">/api/youtube</span><div class="desc">YouTube audio/video download link — <code>url</code> or <code>q</code>, <code>type=audio|video</code>, <code>quality=360</code></div><div class="ex">/api/youtube?q=shape+of+you&amp;type=audio</div></div>
+<div class="card"><span class="method">GET</span> <span class="path">/api/search</span><div class="desc">YouTube search</div><div class="ex">/api/search?q=nf+hope</div></div>
+<div class="card"><span class="method">GET</span> <span class="path">/api/tiktok</span><div class="desc">TikTok no-watermark video + audio</div><div class="ex">/api/tiktok?url=https://vt.tiktok.com/...</div></div>
+<div class="card"><span class="method">GET</span> <span class="path">/api/instagram</span><div class="desc">Instagram post / reel media</div><div class="ex">/api/instagram?url=https://instagram.com/reel/...</div></div>
+<div class="card"><span class="method">GET</span> <span class="path">/api/facebook</span><div class="desc">Facebook video download</div><div class="ex">/api/facebook?url=https://facebook.com/watch?v=...</div></div>
+<div class="card"><span class="method">GET</span> <span class="path">/api/spotify</span><div class="desc">Song audio by name or Spotify track link</div><div class="ex">/api/spotify?q=shape+of+you</div></div>
+<div class="card"><span class="method">GET</span> <span class="path">/api/ai</span><div class="desc">AI chat — <code>model=gpt|gemini</code></div><div class="ex">/api/ai?text=hello&amp;model=gpt</div></div>
+<div class="card"><span class="method">GET</span> <span class="path">/api/lyrics</span><div class="desc">Song lyrics</div><div class="ex">/api/lyrics?q=shape+of+you</div></div>
+<div class="card"><span class="method">GET</span> <span class="path">/api/anime</span><div class="desc">Anime image — <code>category=waifu|neko|...</code></div><div class="ex">/api/anime?category=waifu</div></div>
+<div class="card"><span class="method">GET</span> <span class="path">/api/logo</span><div class="desc">Text logo image — <code>style=neon|gold|fire|ice</code></div><div class="ex">/api/logo?text=TRESFOR-XD&amp;style=neon</div></div>
+
+<h2>Response format</h2>
+<div class="card"><span class="ex">{ "status": true, "creator": "TRESFOR-XD", "result": { } }</span></div>
+
+<h2>API keys</h2>
+<p>Access is controlled by API keys issued by ANICADE TECH, each with its own daily limit. Pass yours as <code>?apikey=YOUR_KEY</code> or the <code>x-api-key</code> header. Want a key for your bot? Reach out via <a href="https://anicadetech.web.app/bots">anicadetech.web.app/bots</a>.</p>
+
+<footer>© TRESFOR-XD • Powered by ANICADE TECH • <a href="https://github.com/TresforWrld/TRESFOR-XD-API">Source on GitHub</a></footer>
+</div></body></html>
