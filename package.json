@@ -1,0 +1,16 @@
+{
+  "name": "tresfor-xd-api",
+  "version": "1.0.0",
+  "description": "TRESFOR-XD API — custom downloader/AI API by ANICADE TECH (Tresfor Wrld)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "express": "^4.19.2"
+  },
+  "license": "MIT"
+}

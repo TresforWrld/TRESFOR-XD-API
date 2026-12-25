@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tresfor-xd-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: MASTER_KEY
+        sync: false
+      - key: REQUIRE_KEY
+        value: "true"
