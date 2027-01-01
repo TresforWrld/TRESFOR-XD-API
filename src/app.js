@@ -9,7 +9,7 @@ const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '100kb' }));
 app.use((req, res, next) => { // CORS: bots/browsers anywhere may call it
-  res.set({ 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'x-api-key, x-master-key, content-type', 'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS' });
+  res.set({ 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'x-api-key, content-type' });
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
@@ -159,7 +159,7 @@ padding:14px;border-radius:12px;margin-top:24px}</style></head><body><div class=
 ${requireKey() ? 'A key is required on this server.' : 'This server is in open mode (no keys configured yet).'}
 Download links can be short-lived / IP-bound — fetch the file promptly, do not hotlink forever.</div>
 <table>${rows}</table>
-<p><small>© TRESFOR-XD • ANICADE TECH • <a href="https://anicadetech.web.app/bots">anicadetech.web.app/bots</a></small></p>
+<p><small>© 2027 TRESFOR-XD • ANICADE TECH • <a href="https://anicadetech.web.app/bots">anicadetech.web.app/bots</a></small></p>
 </div></body></html>`);
 }
 app.get('/', docsPage);
